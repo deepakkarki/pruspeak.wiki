@@ -1,11 +1,11 @@
-#PRU Speak encoding
+# PRU Speak encoding
 
 > NOTE : The short forms used in this encoding doc are as follows :
-
+>
 >         C : constant (value is the constant specified)
-
+>
 >         V : variable (value is the address where variable V is located)
-
+>
 >         Arr[C] => V (since, the final value is address(Arr) + C, viz a variable). 
   Note that V will be used instead of Arr[C] throughout the document.
   
@@ -14,7 +14,7 @@
 (I should probably write how the variable stuff work here...
 and also how the doc is structured)
 
-##1. SET instruction
+## 1. SET instruction
 The SET instruction is of the form 
 
 ```
@@ -30,7 +30,7 @@ There are three possible opcodes (as given below) that handle all conditions of 
 
 > OPCODE used : 0x10 (16) to 0x12 (18)
 
-###1.a ```SET V, C```
+### 1.a ```SET V, C```
 
 This is a 32 bit instruction. This instruction is the case when operand-1 is a **V or A[c]** and opernad-2 is a **constant (max 16 bit)**. 
 
@@ -62,7 +62,7 @@ Byte0 : CONST-lo  : (LS-byte of constant C)
 coming soon :)
 ```
 
-###1.b ```SET V1, V2```
+### 1.b ```SET V1, V2```
 
 This is a 32 bit instruction. This instruction is the case when operand-1 and operand-2 are either **V** (or Arr[c]) 
 
@@ -95,7 +95,7 @@ Byte0 : VARIABLE  : (address of the variable V2)
 coming soon :)
 ```
 
-###1.c ```SET x, y```
+### 1.c ```SET x, y```
 
 This is a **64 bit** instruction. This instruction is the case when either **x** (operand-1) or **y** (operand-2) 
 is of the form **Arr[v]**.
@@ -172,7 +172,7 @@ coming soon :)
 ```
 
 
-##2. SET RES[] instruction
+## 2. SET RES[] instruction
 
 This instruction is of the form 
 ```
@@ -191,7 +191,7 @@ Hence these inst are not compiled as a part of normal **SET** instruction.
 
 > OPCODE used : 0x01 (1) to 0xFF (15)
 
-###2.a ```SET DIO[x], y```
+### 2.a ```SET DIO[x], y```
 
 This is a 32 bit instruction. Here **x** and **y** can be either a Constant (C) or Vriable(V).
 
@@ -248,7 +248,7 @@ semantics
 coming soon :)
 ```
 
-###2.b ```SET DIO[C], Arr[V]```
+### 2.b ```SET DIO[C], Arr[V]```
 
 This is a 32 bit instruction. Here first operand is **DIO** indexed by a Constant (C) and the second operand is a variable indexed Array (Arr[v]).
 
@@ -280,7 +280,7 @@ Byte0 : VARIABLE  : address of variable V
 coming soon :)
 ```
 
-###2.c ```SET DIO[V1], Arr[V2]```
+### 2.c ```SET DIO[V1], Arr[V2]```
 
 This is a 32 bit instruction. Here first operand is **DIO** indexed by a Variable (V1) and the second operand is a variable indexed Array (Arr[v2]).
 
@@ -313,7 +313,7 @@ coming soon :)
 ```
 
 
-###2.d ```SET PWM[x], y```
+### 2.d ```SET PWM[x], y```
 
 This is a 32 bit instruction. Here **x** and **y** can be either a Constant (C) or Vriable(V).
 
@@ -347,7 +347,7 @@ Same as 2.a (change only opcode)
 coming soon :) - or see 2.a again?
 ```
 
-###2.e ```SET PWM[C], Arr[V]```
+### 2.e ```SET PWM[C], Arr[V]```
 
 This is a 32 bit instruction. Here first operand is **DIO** indexed by a Constant (C) and the second operand is a variable indexed Array (Arr[v]).
 
@@ -372,7 +372,7 @@ same as 2.a
 coming soon :)
 ```
 
-###2.f ```SET PWM[V1], Arr[V2]```
+### 2.f ```SET PWM[V1], Arr[V2]```
 
 This is a 32 bit instruction. Here first operand is **DIO** indexed by a Variable (V1) and the second operand is a variable indexed Array (Arr[v2]).
 
@@ -397,7 +397,7 @@ same as 2.a
 coming soon :)
 ```
 
-###2.x AIO, TMR, COM Instructions
+### 2.x AIO, TMR, COM Instructions
 
 > Just like DIO & PWM, the above mentioned instructions have 3 opcodes for each of the following instruction type
   * SET RES[C], C/V
@@ -406,21 +406,21 @@ coming soon :)
   
 **Only** things that change are the **operation** and **OPCODE**. (encoding and examples are more or less the same)
 
-####Operation
+#### Operation
 ```
 AIO : Sets the value of the anolog output
 COM : Writes the value to the indexed com port.
 TMR : Sets the timer value
 ```
 
-####OPCODE
+#### OPCODE
 ```
 AIO : 0x07, 0x08, 0x09
 COM : 0x0A, 0x0B, 0x0C
 TMR : 0x0D, 0x0E, 0x0F
 ```
 
-##3. IF instruction
+## 3. IF instruction
 
 This instruction is of the form 
 ```
@@ -506,7 +506,7 @@ bit encoding that indicate what types the corresponding operators are :
 coming soon :)
 ```
 
-##4. WAIT instruction
+## 4. WAIT instruction
 This instruction is of the form 
 ```
 WAIT x
@@ -557,7 +557,7 @@ bit value to type of OP ("x") mapping :
 coming soon :)
 ```
 
-##5. GOTO instruction
+## 5. GOTO instruction
 This instruction is of the form 
 ```
 GOTO x
@@ -606,7 +606,7 @@ bit value to type of OP ("x") mapping :
 ```
 coming soon :)
 ```
-##6. GET instruction
+## 6. GET instruction
 This instruction is of the form 
 ```
 GET x
@@ -656,7 +656,7 @@ bit value to type of OP ("x") mapping :
 coming soon :)
 ```
 
-##7. ARITHMETIC and BIT instructions
+## 7. ARITHMETIC and BIT instructions
 This instruction is of the form 
 ```
 INS x, y
@@ -687,7 +687,7 @@ There are **32 bit** and **64 bit** variations for each instruction.
 	}
   ```
 
-###7.a ADD V, y
+### 7.a ADD V, y
 
 This is a 32 bit instruction where **y** can be a variable or constant.
 
@@ -730,7 +730,7 @@ if bit 6 == 1
 coming soon :)
 ```
 
-###7.b ADD x, y
+### 7.b ADD x, y
 
 This is a **64 bit** instruction where either **x** or  **y** is of type Arr[V]
 Note that **x** can't be of type C, while **y** can be of any type.
@@ -795,7 +795,7 @@ bit encoding that indicate what the corresponding operators are :
 coming soon :)
 ```
 
-###7.x SUB, MUL, DIV, OR, AND, BSL/R, NOT instructions
+### 7.x SUB, MUL, DIV, OR, AND, BSL/R, NOT instructions
 
 These instructions are similar to **ADD** discussed above. Each have two versions - 32bit and 64 bit version. 
 The opcode for the 32 bit version has been mentioned at the begining of section 7, the OPCODE for 64 bit is opcode for 32 bit + 1
@@ -812,7 +812,7 @@ BSR x, y : x = x << y, return x
 NOT x, y : x = ~y,     return x
 ```
 
-##8. HALT instruction
+## 8. HALT instruction
 
 Simple instruction with no operands
 
@@ -840,7 +840,7 @@ Byte2-0 : unused : unused
 coming soon
 ```
 
-##9. ABORT, DEBUG, RUN, (END)SCRIPT instructions
+## 9. ABORT, DEBUG, RUN, (END)SCRIPT instructions
 
 These instructions are known as **control instructions**. They are not run on the PRU, rather are interpreted on the Linux side. (userspace python lib for now, may later be moved to the kernel)
 
